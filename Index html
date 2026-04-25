@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pixelsmid — Jouw website. Onze code.</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --black: #0A0A0A;
+      --green: #00FF88;
+      --green-dark: #00CC66;
+      --white: #FFFFFF;
+      --gray-1: #111111;
+      --gray-2: #1A1A1A;
+      --gray-3: #222222;
+      --gray-4: #333333;
+      --gray-5: #444444;
+      --gray-6: #555555;
+      --gray-7: #888888;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,10,10,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 0.5px solid var(--gray-2);
+      padding: 0 48px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--green); }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 13px;
+      color: var(--gray-6);
+      text-decoration: none;
+      letter-spacing: 0.3px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+
+    .nav-cta {
+      background: var(--green);
+      color: var(--black);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 9px 20px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      letter-spacing: 1px;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 100px 48px 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      border-bottom: 0.5px solid var(--gray-2);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gray-1);
+      border: 0.5px solid var(--gray-3);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 10px;
+      color: var(--green);
+      letter-spacing: 1.5px;
+      margin-bottom: 28px;
+    }
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .hero h1 {
+      font-size: 56px;
+      font-weight: 900;
+      line-height: 1.02;
+      letter-spacing: -2.5px;
+      margin-bottom: 24px;
+    }
+    .hero h1 span { color: var(--green); }
+
+    .hero-sub {
+      font-size: 15px;
+      color: var(--gray-6);
+      line-height: 1.8;
+      margin-bottom: 36px;
+      max-width: 400px;
+    }
+
+    .hero-buttons { display: flex; gap: 14px; }
+
+    .btn-primary {
+      background: var(--green);
+      color: var(--black);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.85; }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--white);
+      font-size: 13px;
+      padding: 14px 28px;
+      border-radius: 8px;
+      border: 0.5px solid var(--gray-4);
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--gray-6); }
+
+    /* Hero visual */
+    .hero-visual {
+      background: var(--gray-1);
+      border: 0.5px solid var(--gray-2);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+    .browser-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .browser-url {
+      flex: 1;
+      background: var(--gray-2);
+      border-radius: 5px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      font-size: 11px;
+      color: var(--gray-4);
+    }
+    .site-preview {
+      background: #0d0d0d;
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .preview-line { height: 7px; border-radius: 3px; background: var(--gray-2); }
+    .preview-line.green { background: var(--green); width: 42%; }
+    .preview-line.medium { width: 65%; }
+    .preview-line.short { width: 32%; }
+    .preview-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .preview-card {
+      height: 40px;
+      background: var(--gray-1);
+      border-radius: 5px;
+      border: 0.5px solid var(--gray-2);
+    }
+    .preview-card.accent { border-color: var(--green); }
+
+    /* ── SECTIONS SHARED ── */
+    .section {
+      padding: 80px 48px;
+      border-bottom: 0.5px solid var(--gray-2);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-size: 10px;
+      color: var(--green);
+      letter-spacing: 3px;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: -1px;
+      margin-bottom: 48px;
+    }
+
+    /* ── DIENSTEN ── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .service-card {
+      background: var(--gray-1);
+      border: 0.5px solid var(--gray-2);
+      border-radius: 14px;
+      padding: 28px;
+      transition: border-color 0.2s;
+    }
+    .service-card:hover { border-color: var(--green); }
+
+    .service-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--black);
+      border: 0.5px solid var(--gray-3);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .service-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--white);
+    }
+    .service-card p {
+      font-size: 13px;
+      color: var(--gray-5);
+      line-height: 1.7;
+    }
+
+    /* ── OVER ONS ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .about-photo {
+      background: var(--gray-1);
+      border: 0.5px solid var(--gray-2);
+      border-radius: 16px;
+      height: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--black);
+      border: 2px solid var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--green);
+    }
+    .about-photo h3 { font-size: 15px; font-weight: 700; color: var(--white); }
+    .about-photo span { font-size: 12px; color: var(--gray-5); }
+
+    .about-text p {
+      font-size: 14px;
+      color: var(--gray-6);
+      line-height: 1.85;
+      margin-bottom: 18px;
+    }
+    .about-accent {
+      color: var(--green) !important;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 28px;
+    }
+    .stat {
+      background: var(--gray-1);
+      border: 0.5px solid var(--gray-2);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .stat-num {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--green);
+      letter-spacing: -1px;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--gray-5);
+      margin-top: 4px;
+    }
+
+    /* ── PORTFOLIO ── */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .portfolio-item {
+      background: var(--gray-1);
+      border: 0.5px solid var(--gray-2);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .portfolio-item:hover { border-color: var(--green); }
+    .portfolio-thumb {
+      height: 140px;
+      background: #0d0d0d;
+      border-bottom: 0.5px solid var(--gray-2);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .portfolio-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--green);
+      color: var(--black);
+      font-size: 9px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 3px;
+      letter-spacing: 1.5px;
+    }
+    .mock { width: 100%; display: flex; flex-direction: column; gap: 6px; }
+    .mock-line { height: 6px; border-radius: 2px; background: var(--gray-2); }
+    .mock-line.g { background: var(--green); width: 48%; }
+    .mock-line.s { width: 68%; }
+    .mock-line.xs { width: 32%; }
+    .mock-row { display: flex; gap: 6px; }
+    .mock-box { height: 30px; flex: 1; background: var(--gray-2); border-radius: 4px; }
+    .mock-box.ga { border: 0.5px solid var(--green); }
+    .portfolio-info { padding: 18px; }
+    .portfolio-info h4 { font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 5px; }
+    .portfolio-info p { font-size: 12px; color: var(--gray-5); }
+
+    /* ── CONTACT ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+    }
+    .contact-info h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--white);
+    }
+    .contact-info > p {
+      font-size: 14px;
+      color: var(--gray-6);
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .contact-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--gray-1);
+      border: 0.5px solid var(--gray-2);
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-detail span { font-size: 13px; color: var(--gray-7); }
+
+    .contact-form { display: flex; flex-direction: column; gap: 14px; }
+    .contact-form input,
+    .contact-form textarea {
+      background: var(--gray-1);
+      border: 0.5px solid var(--gray-2);
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 13px;
+      color: var(--white);
+      font-family: inherit;
+      outline: none;
+      width: 100%;
+      transition: border-color 0.2s;
+    }
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder { color: var(--gray-4); }
+    .contact-form input:focus,
+    .contact-form textarea:focus { border-color: var(--green); }
+    .contact-form textarea { height: 120px; resize: none; }
+    .contact-form .btn-primary { width: 100%; padding: 15px; text-align: center; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 28px 48px;
+      border-top: 0.5px solid var(--gray-2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer-logo { font-size: 15px; font-weight: 900; color: var(--white); }
+    .footer-logo span { color: var(--green); }
+    footer p { font-size: 12px; color: var(--gray-4); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      .hero, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; padding: 60px 24px; }
+      .hero h1 { font-size: 38px; }
+      .services-grid, .portfolio-grid { grid-template-columns: 1fr; }
+      .section { padding: 60px 24px; }
+      footer { flex-direction: column; gap: 10px; text-align: center; padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#"><img src="https://cdn.prod.website-files.com/69ec8fce27512f293308bdd0/69eca302f9f214228dbd58d5_Pixelsmid%20logo%20zonder%20ondertekst.svg" height="50" alt="Pixelsmid" style="display:block;"/></a>
+  <ul class="nav-links">
+    <li><a href="#diensten">Diensten</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#over-ons">Over ons</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">OFFERTE AANVRAGEN</a>
+</nav>
+
+<!-- HERO -->
+<div style="border-bottom: 0.5px solid var(--gray-2);">
+<div class="hero">
+  <div>
+    <div class="hero-badge">
+      <div class="badge-dot"></div>
+      BESCHIKBAAR VOOR NIEUWE PROJECTEN
+    </div>
+    <h1>Jouw website.<br><span>Onze code.</span></h1>
+    <p class="hero-sub">Wij bouwen professionele websites voor bedrijven die online gevonden willen worden. Vakwerk, elke keer.</p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn-primary">GRATIS GESPREK</a>
+      <a href="#portfolio" class="btn-secondary">Bekijk portfolio</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="browser-bar">
+      <div class="browser-dot" style="background:#ff5f57;"></div>
+      <div class="browser-dot" style="background:#febc2e;"></div>
+      <div class="browser-dot" style="background:#28c840;"></div>
+      <div class="browser-url">www.uwbedrijf.nl</div>
+    </div>
+    <div class="site-preview">
+      <div class="preview-line green"></div>
+      <div class="preview-line medium"></div>
+      <div class="preview-line short"></div>
+      <div class="preview-cards">
+        <div class="preview-card accent"></div>
+        <div class="preview-card"></div>
+        <div class="preview-card"></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- DIENSTEN -->
+<div id="diensten" style="border-bottom: 0.5px solid var(--gray-2);">
+<div class="section">
+  <div class="section-label">WAT WE DOEN</div>
+  <div class="section-title">Onze diensten</div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#00FF88" stroke-width="1.5" stroke-linecap="round">
+          <rect x="1" y="2" width="16" height="12" rx="2"/>
+          <path d="M6 16h6M9 14v2"/>
+        </svg>
+      </div>
+      <h3>Website design</h3>
+      <p>Een professionele website die past bij jouw merk en klanten aantrekt. Op maat gemaakt, geen templates.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#00FF88" stroke-width="1.5" stroke-linecap="round">
+          <circle cx="9" cy="9" r="7"/>
+          <path d="M9 2a11 11 0 010 14M2 9h14"/>
+        </svg>
+      </div>
+      <h3>SEO optimalisatie</h3>
+      <p>Gevonden worden in Google zodat klanten jou vinden en niet de concurrent. Technisch én inhoudelijk.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#00FF88" stroke-width="1.5" stroke-linecap="round">
+          <rect x="5" y="1" width="8" height="16" rx="2"/>
+          <path d="M8 13h2"/>
+        </svg>
+      </div>
+      <h3>Mobiel vriendelijk</h3>
+      <p>Elke website werkt perfect op telefoon, tablet én desktop. Getest op alle apparaten.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- OVER ONS -->
+<div id="over-ons" style="border-bottom: 0.5px solid var(--gray-2);">
+<div class="section">
+  <div class="section-label">OVER ONS</div>
+  <div class="section-title">Het gezicht achter Pixelsmid</div>
+  <div class="about-grid">
+    <div class="about-photo">
+      <div class="avatar">PS</div>
+      <h3>Jouw naam hier</h3>
+      <span>Oprichter &amp; Web Designer</span>
+    </div>
+    <div class="about-text">
+      <p>Ik ben Pixelsmid — een webdesigner uit Nederland met een passie voor strakke, effectieve websites die écht werken voor jouw bedrijf.</p>
+      <p>Ik geloof dat elke ondernemer een professionele online aanwezigheid verdient, ongeacht het budget. Geen vage praatjes, gewoon goed vakwerk.</p>
+      <p class="about-accent">Klaar om samen iets moois te bouwen?</p>
+      <div class="about-stats">
+        <div class="stat">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Maatwerk websites</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">&lt; 2wk</div>
+          <div class="stat-label">Gemiddelde levertijd</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- PORTFOLIO -->
+<div id="portfolio" style="border-bottom: 0.5px solid var(--gray-2);">
+<div class="section">
+  <div class="section-label">ONS WERK</div>
+  <div class="section-title">Portfolio</div>
+  <div class="portfolio-grid">
+    <div class="portfolio-item">
+      <div class="portfolio-thumb">
+        <div class="portfolio-tag">HORECA</div>
+        <div class="mock">
+          <div class="mock-line g"></div>
+          <div class="mock-line s"></div>
+          <div class="mock-row">
+            <div class="mock-box ga"></div>
+            <div class="mock-box"></div>
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-info">
+        <h4>Restaurant De Smidse</h4>
+        <p>Website + reserveringssysteem</p>
+      </div>
+    </div>
+    <div class="portfolio-item">
+      <div class="portfolio-thumb">
+        <div class="portfolio-tag">BOUW</div>
+        <div class="mock">
+          <div class="mock-line g"></div>
+          <div class="mock-line s"></div>
+          <div class="mock-row">
+            <div class="mock-box"></div>
+            <div class="mock-box ga"></div>
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-info">
+        <h4>Aannemer Jansen</h4>
+        <p>Portfolio website + contactformulier</p>
+      </div>
+    </div>
+    <div class="portfolio-item">
+      <div class="portfolio-thumb">
+        <div class="portfolio-tag">ZORG</div>
+        <div class="mock">
+          <div class="mock-line g"></div>
+          <div class="mock-line s"></div>
+          <div class="mock-row">
+            <div class="mock-box ga"></div>
+            <div class="mock-box"></div>
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-info">
+        <h4>Tandartspraktijk Noord</h4>
+        <p>Moderne website + online afspraken</p>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- CONTACT -->
+<div id="contact" style="border-bottom: 0.5px solid var(--gray-2);">
+<div class="section">
+  <div class="section-label">CONTACT</div>
+  <div class="section-title">Laten we kennismaken</div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>Gratis gesprek inplannen</h3>
+      <p>Vertel ons over jouw bedrijf en wij vertellen je wat we kunnen doen. Geen verplichtingen, gewoon een goed gesprek.</p>
+      <div class="contact-detail">
+        <div class="contact-icon">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#00FF88" stroke-width="1.5" stroke-linecap="round">
+            <rect x="1" y="3" width="14" height="10" rx="2"/>
+            <path d="M1 3l7 5 7-5"/>
+          </svg>
+        </div>
+        <span>hallo@pixelsmid.com</span>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#00FF88" stroke-width="1.5" stroke-linecap="round">
+            <path d="M3 2l2.5 1.5L7 7l-1.5 1.5a9 9 0 004 4L11 11l3 1.5-1 2.5C6 16 0 10 3 2z"/>
+          </svg>
+        </div>
+        <span>+31 6 00 000 000</span>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#00FF88" stroke-width="1.5" stroke-linecap="round">
+            <circle cx="8" cy="7" r="3"/>
+            <path d="M8 1C5 1 3 4 3 7c0 4 5 8 5 8s5-4 5-8c0-3-2-6-5-6z"/>
+          </svg>
+        </div>
+        <span>Nederland</span>
+      </div>
+    </div>
+    <form class="contact-form" onsubmit="return false;">
+      <input type="text" placeholder="Jouw naam" required/>
+      <input type="email" placeholder="E-mailadres" required/>
+      <input type="text" placeholder="Bedrijfsnaam"/>
+      <textarea placeholder="Vertel iets over jouw project..."></textarea>
+      <button type="submit" class="btn-primary">VERSTUUR BERICHT</button>
+    </form>
+  </div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">PIXEL<span>SMID</span></div>
+  <p>© 2025 Pixelsmid — KvK 88210278</p>
+  <p>Jouw website. Onze code.</p>
+</footer>
+
+</body>
+</html>
